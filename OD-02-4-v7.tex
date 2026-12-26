@@ -1,0 +1,244 @@
+% Observable Difference, OD-02.4. Preprint v7. https://doi.org/10.5281/zenodo.25658670
+% Compile with an up-to-date LaTeX installation and elsarticle.
+\documentclass[final,3p,number,sort&compress]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={When does a sensor matter for survival? A direct test and exact query bounds},pdfauthor={Aleksey Salkutsan}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\poss}{\mathsf{Possible}}
+\newcommand{\cert}{\mathsf{Certain}}
+\newcommand{\dref}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\footnotesize\itshape OD-02.4 \quad Preprint v7 \quad Not peer reviewed\quad\href{https://doi.org/10.5281/zenodo.25658670}{DOI 10.5281/zenodo.25658670}\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfill 26 December 2026\quad\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\raggedbottom
+\begin{document}
+\begin{frontmatter}
+\title{When does a sensor matter for survival?\\A direct test and exact query bounds}
+\author{Aleksey Salkutsan}
+\begin{abstract}
+A controller must keep a finite reserve positive on every sequence of contexts. It can do so exactly when each group of indistinguishable contexts has a common safe action. A sensor splits some of these groups. Given an incomplete table with $n$ contexts and $m$ actions, can the sensor be essential in some completion of the table? We give a local test using intersections and unions of action sets. It distinguishes necessity in all, some but not all, or no completions in $O(nm)$ time when missing entries vary independently. Linear time also follows by reduction to satisfiability with at most two occurrences per variable. We ask how often a decision tree must read the entire log. Suppose that $m\geq 2$ and that removing the sensor merges classes in $h\geq 1$ coarse blocks. On logs containing only zeros and unknowns, every deterministic tree that decides whether the sensor is essential in some completion must inspect all $nm$ cells on at least $m^h-1$ yes inputs and at least $m^h-1$ no inputs. One tree attains both bounds simultaneously. Lean~4 verifies the decision criterion, the scan bound and the proof of optimality, including the construction.
+\end{abstract}
+\begin{keyword}
+Decision tables \sep Partial observability \sep Query complexity \sep Evasiveness \sep Formal verification
+\end{keyword}
+\end{frontmatter}
+
+\section{What can an incomplete log tell us?}
+A controller faces one of two contexts. With a sensor it can tell them apart. Without it they look the same. A $1$ in the log means that an action preserved or increased the reserve, a $0$ means that the reserve fell, and a question mark leaves the outcome open. Consider the following two logs.
+\[
+ L_1=\begin{pmatrix}1&0&0\\0&1&?\end{pmatrix},
+ \qquad
+ L_2=\begin{pmatrix}1&0&?\\0&1&?\end{pmatrix}.
+\]
+In either log the controller can use action 1 in the first context and action 2 in the second. In $L_1$, every action fails somewhere. In $L_2$, action 3 could work in both contexts. Erasing a single entry changes what can be inferred about the sensor even though it leaves the controller's two chosen actions intact.
+
+There is a second difficulty. Start with a blank $2\times2$ log. Filling it entirely with zeros or entirely with ones makes the sensor inessential. Filling the diagonal with ones and the remaining cells with zeros makes it essential. We must compare the two observation modes on the \emph{same} completed table.
+
+The earlier preprint~\cite{salkutsan} characterized universal necessity and tested existence by enumerating assignments of actions to fine classes. We replace this enumeration with a local criterion. We then ask how often reading the entire log is unavoidable. For a fixed strict refinement the answer on a binary restriction depends on the number of blocks that merge classes, even when the sizes of those blocks vary.
+
+\section{Model and relation to existing problems}
+Let $X$ be a set of $n\geq1$ contexts and $A$ a set of $m\geq1$ actions. The fine partition $r$ of $X$ refines the coarse partition $p$. Their numbers of classes are $k$ and $b$. We write $C$ for a fine class and $D$ for a coarse block. An \emph{active} block contains at least two fine classes. Let $h$ count these blocks. The partitions are fixed and known.
+
+A log $L\in\{0,1,?\}^{X\times A}$ admits every binary table $T$ agreeing with all recorded entries. For a partition $o$ define
+\[
+ W(o,T)=\bigwedge_{E\in o}\ \bigvee_{a\in A}\ \bigwedge_{x\in E} T_{xa},
+ \qquad F(T)= W(r,T)\land\neg W(p,T).
+\]
+We write $\poss(L)$ if some completion satisfies $F$, and $\cert(L)$ if every completion does. A log is \emph{certain} if $\cert$ holds, \emph{excluded} if $\poss$ fails, and \emph{ambiguous} otherwise. The policy may depend on the completed table.
+
+\paragraph{Survival interpretation}
+From a positive integer reserve $e$, the next reserve is $\max(0,e+G(x,a)-c)$, where the income $G(x,a)$ is a fixed nonnegative integer and $c$ is a positive integer cost. Zero is absorbing. Set $T_{xa}=1$ exactly when $G(x,a)\ge c$. Any binary table is realizable by taking $G=cT$. At each step a deterministic controller knows the reserve, past contexts and current observation class. It must keep the reserve positive on every finite sequence of contexts. A common safe action per class suffices. Conversely, if one class lacks a common safe action, fix any policy. Its response to that class is determined by the history and reserve. Select a context in that class where this response loses at least one unit. Iteration exhausts the initial reserve within $e$ steps. Thus $W$ expresses exactly this guarantee~\cite{salkutsan}.
+
+\paragraph{Connections}
+On complete tables with nonempty decision sets, a common decision in each class is the test condition for tables with many-valued decisions~\cite{azad}. Here the observations are fixed and the decision sets can change with the completion. The quantifiers follow the possible-worlds interpretation of incomplete information~\cite{libkin}. Our task concerns the truth of a Boolean query, with no probability distribution on completions.
+
+\section{A direct criterion}
+For each fine class $C$, define
+\[
+ K_C=\{a:\ \forall x\in C,\ L_{xa}=1\},
+ \qquad P_C=\{a:\ \forall x\in C,\ L_{xa}\ne 0\}.
+\]
+Write $S_C(T)=\{a:\ \forall x\in C,\ T_{xa}=1\}$. The inclusions
+$K_C\subseteq S_C(T)\subseteq P_C$ describe \emph{all} attainable tuples of sets. Indeed, for any such tuple, fill each unknown in $C$ with a one exactly in the columns belonging to $S_C$. A column outside $S_C$ already contains a zero or has a hole that becomes zero. The classes are disjoint, so the choices are simultaneous.
+
+Call $C$ \emph{free} when $K_C=\varnothing$. For each $D$ let $q_D$ count its free classes and put
+\[
+ I_D=\bigcap_{\substack{C\subseteq D\\ K_C\ne\varnothing}}K_C,\qquad
+ U_D=\bigcup_{\substack{C\subseteq D\\ K_C=\varnothing}}P_C,\qquad
+ J_D=\bigcap_{C\subseteq D}P_C.
+\]
+Here and below the index $C$ ranges over fine classes. The empty intersection is $A$ and the empty union is $\varnothing$.
+
+\begin{theorem}\label{th:local}
+$\poss(L)$ holds if and only if every $P_C$ is nonempty and some block $D$ satisfies
+\begin{equation}\label{eq:gap}
+ I_D=\varnothing \quad\text{or}\quad U_D\setminus I_D\ne\varnothing
+ \quad\text{or}\quad (q_D\ge2\ \text{and}\ |U_D|\ge2).
+\end{equation}
+Moreover, $\cert(L)$ holds if and only if every $K_C$ is nonempty and some $J_D$ is empty.
+\end{theorem}
+\begin{proof}
+A fine class must retain a nonempty $S_C$. If any $P_C$ is empty this is impossible, even if a different block satisfies \eqref{eq:gap}. Assume henceforth that every $P_C$ is nonempty. To destroy the coarse guarantee we need an empty intersection of the $S_C$ in one block. Shrinking each $S_C$ while keeping it nonempty preserves such a failure. Thus we may take $S_C=K_C$ for nonfree classes and a singleton from $P_C$ for each free class.
+
+If $I_D$ is empty we are done. If some free class can choose outside $I_D$, its singleton suffices. In the third case, make arbitrary singleton choices in the free classes. If they all coincide, one class has an alternative and another class can keep the original action. Two distinct singletons have empty intersection. This last test is the two-value case of the constraint that at least a specified number of different values be used~\cite{nvalue}.
+
+Conversely, suppose all three tests fail. Without free classes the intersection is the nonempty $I_D$. With one free class its choice lies in $I_D$. With several, every free class has the same sole option in $I_D$. The intersection therefore survives every allowed shrinking. This proves the existential claim.
+
+For certainty, fill all holes with zeros and then with ones. The first table must work for $r$ and the second must fail for $p$. These are exactly the two stated conditions. Monotonicity of $W$ in the entries makes them sufficient~\cite{salkutsan}.
+\end{proof}
+
+\paragraph{Relation to bounded-occurrence satisfiability}
+Introduce one bit $y_{Ca}$ for membership of $a$ in $S_C$. The interval description fixes some bits and leaves the rest independent. After the global feasibility test, failure in a given block is equivalent to satisfiability of
+\[
+ \left(\bigwedge_{C\subseteq D}\bigvee_a y_{Ca}\right)
+ \ \land\
+ \left(\bigwedge_a\bigvee_{C\subseteq D}\neg y_{Ca}\right).
+\]
+This is the counterexample test for implication from a read-once monotone CNF to a read-once monotone DNF~\cite{koza}. Each variable occurs at most twice after constants are substituted. Tovey's algorithm~\cite{tovey} runs in linear time for this class, regardless of clause width. The total formula size over disjoint blocks is $O(km)$. The point of \eqref{eq:gap} is that the masks give explicit witnesses for failure and can be accumulated directly.
+
+\paragraph{One scan}
+With integer class labels in $\{0,\ldots,n-1\}$, group rows by fine class and link each class to its block in $O(n)$ time. For one block at a time, initialize $I_D,J_D$ to $A$ and $U_D$ to the empty set. For each class initialize both masks, read its rows, test both masks for emptiness in a single pass, then merge them into the block summaries. A final pass over the block tests \eqref{eq:gap} and $J_D$. Accumulate the two global feasibility conditions throughout.
+
+Count a visit whenever one phase processes one action position, updating a constant number of flags or counters. With no early exits the schedule makes
+\begin{equation}\label{eq:cost}
+ (n+3k+2b)m \ \leq\ 6nm
+\end{equation}
+visits, of which exactly $nm$ read log entries. Since $b\leq k\leq n$, this gives $O(nm)$ time and $O(n+m)$ auxiliary words including grouping on a unit-cost RAM with index-sized words. An entry occupies one accessible cell. The bound does not describe packed bit operations.
+
+\paragraph{Where independence matters}
+For two singleton classes in one block, suppose all four entries of a $2\times2$ log are unknown but the two rows must be identical. Their separate masks allow two distinct actions, yet no admissible table separates the observations. The step that realizes the chosen sets simultaneously fails.
+
+\section{How many inputs force a full inspection?}
+Fix the partitions in advance. A deterministic decision tree queries individual log cells adaptively. Call an input \emph{fully queried} when the tree reads every distinct cell on that input. Repeated queries do not increase the number of distinct cells read.
+
+Restrict the alphabet to $\{0,?\}$. The all-zero completion always exists, so the two possible answers to the existence question are yes (ambiguous) and no (excluded). For a tree $T$ correct on this restriction, let $H_1(T)$ and $H_0(T)$ count its fully queried yes and no inputs, respectively.
+
+\begin{theorem}\label{th:hard}
+Fix a strict refinement and $m\geq2$. There is a correct tree $T^\star$ on $\{0,?\}$ such that for every correct tree $T$ on this alphabet,
+\[
+   H_j(T)\ \geq\ H_j(T^\star)\ =\ m^h-1 \qquad (j=0,1).
+\]
+Consequently the deterministic worst-case number of distinct cell queries is $nm$ for both $\poss$ and the three-way verdict on the full ternary alphabet.
+\end{theorem}
+
+\subsection{The lower bound}
+The parity argument for decision trees goes back to Rivest and Vuillemin~\cite{rv}. Quantitative bounds on inputs requiring every query are studied by Forman~\cite{forman,formanlecture} and Jonsson~\cite{jonsson}. We use the elementary cancellation argument and evaluate the sum for this family.
+
+Write $u(L)$ for the number of question marks. At a leaf with any unread cell, flipping that cell pairs inputs of opposite sign $(-1)^{u(L)}$ with the same answer. The absolute signed sum for either answer therefore bounds its fully queried count from below. The two sums are negatives of one another because the total over the cube is zero.
+
+\begin{lemma}\label{lem:sign}
+The signed sum over the yes inputs is
+\begin{equation}\label{eq:sum}
+ \sum_{L\in\{0,?\}^{X\times A}:\ \poss(L)}(-1)^{u(L)}
+   =(-1)^{m(n+k)+k}(1-m^h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Compress $L$ into the $k\times m$ matrix $Y$ with $Y_{Ca}=1$ if every entry of $C$ in column $a$ is unknown. Its rows encode $P_C$. Every class is free. Call a row nonempty if it contains a one. By Theorem~\ref{th:local}, $\poss(L)$ holds exactly when every row is nonempty and, in some active block, ones occur in at least two distinct columns.
+
+For a fixed bit $Y_{Ca}=1$, the unique source pattern has weight $(-1)^{|C|}$. For a zero bit the total weight is its negative, since the total over all patterns vanishes. The cells used for different bits are disjoint. Thus the weight of the entire fibre of $Y$ is $(-1)^{m(n+k)}(-1)^{|Y|}$, where $|Y|$ counts the ones.
+
+With the common factor removed, a nonempty binary row has total weight $-1$. All matrices with nonempty rows have total weight $(-1)^k$. Among them, a no answer requires each active block of $d$ rows to consist of $d$ identical singleton rows. There are $m$ choices for that singleton, giving weight $m(-1)^d$. A block with a single row still contributes $-1$. The excluded matrices with nonempty rows therefore have weight $m^h(-1)^k$. Subtraction gives \eqref{eq:sum}.
+\end{proof}
+
+Since $h\geq1$ and $m\geq2$, the imbalance is nonzero. Any tree for the full alphabet restricts to this subcube. For a three-way verdict, merge the certain and ambiguous labels into yes and map excluded to no. This preserves the queries. The scan reads each cell once, giving the matching upper bound. If $h=0$ or $m=1$, the two observation modes always agree and no queries are needed.
+
+For comparison, the qualitative worst-case bound also follows from the topological method of Kahn, Saks and Sturtevant~\cite{kss}. View the positions of the recorded zeros in a yes input as a face. Removing zeros preserves possibility. The resulting complex has a vertex since one forbidden cell still leaves two merged classes able to choose distinct actions. Cycling the columns preserves the complex. Any nonempty invariant face would contain a full row of zeros, which precludes a yes answer. Thus the cycle has no fixed point on the realization. A non-evasive complex would be collapsible and hence would have the fixed-point property for this map. The calculation in \eqref{eq:sum} also gives the multiplicity needed below.
+
+\subsection{A tree attaining both bounds}
+On the compressed matrix, first test each single-row block by reading its row until the first one or the end of the row. Reject immediately on an empty row. A fully queried input must pass all these tests, since active blocks remain. The only successful pattern requiring all $m$ queries in such a row is $0^{m-1}1$.
+
+Let $t$ be the number of rows in active blocks. When each of the $t$ rows has exactly one nonzero entry, the column choices form a word in $[m]^t$. Let $B$ be the set of words constant within each active block. Then $|B|=m^h$. For nonempty active rows, rejection is equivalent to having precisely one nonzero entry per row with word in $B$. In particular, an extra one in any active row suffices for acceptance if all rows are nonempty.
+
+\begin{lemma}\label{lem:word}
+Let $t\geq1$ and let $B\subseteq[m]^t$ be nonempty. Reject a binary $t\times m$ matrix if it has an empty row or if each row contains exactly one $1$ and the resulting word belongs to $B$. Accept all other matrices. Every correct tree fully queries at least $|B|-1$ inputs of each answer. A single tree attains both bounds.
+\end{lemma}
+\begin{proof}
+Give each matrix weight $(-1)$ raised to its number of ones. Matrices with no empty row have total weight $(-1)^t$. Each of the $|B|$ forbidden matrices has the same sign $(-1)^t$. The sum for acceptance is therefore $(-1)^t(1-|B|)$ and the sum for rejection is its negative. Cancellation at leaves gives both lower bounds.
+
+Use a first-hit search in each row, as in the decision-tree decompositions of Jonsson~\cite{jonsson}. Fix $w\in B$. In row $i$ put column $w_i$ last. Search the rows in order up to the first one in each, saving the unread suffixes. Reject on an empty row. During the initial search of the final row, if only column $w_t$ remains and no earlier row left a suffix, reject without reading it. The two remaining possibilities are an empty last row and the forbidden word $w$.
+
+Otherwise let $f$ be the word of first ones after the row searches succeed. If $f\notin B$, accept. At least one suffix is unread since $f\ne w$. If $f\in B$, search the remaining cells in a fixed order and accept at the first one, rejecting if none occurs.
+
+A rejected empty row leaves a cell unread, by the stopping rule if necessary. A fully queried input must therefore reach the suffix search with $f\in B\setminus\{w\}$. Each such $f$ fixes the scanned prefixes and leaves a nonempty suffix list. Exactly two assignments to those suffixes require every remaining query. One is all zeros. The other has a single one at the last position. These give opposite answers. Different first-one words give disjoint pairs.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:hard}]
+Apply Lemma~\ref{lem:word} with $w$ choosing column $m$ everywhere. To query a compressed bit, read its source cells in a fixed order until a recorded zero appears. A one requires all question marks. A zero requires the full scan only when the last cell is the first recorded zero. Thus every fully queried compressed input has exactly one fully queried lift. An unqueried bit leaves at least one original cell unread. This proves both equalities for the same tree.
+\end{proof}
+
+There is a second way to obtain \eqref{eq:sum}. On a fully queried input of the constructed tree, the compressed matrix has $k$ ones for no and $k+1$ for yes. The unique lift adds $|C|-1$ question marks per bit in row $C$, a total of $m(n-k)$. All fully queried yes inputs therefore have the same sign. Cancelling the shorter paths gives
+\[
+ (m^h-1)(-1)^{m(n-k)+k+1}=(-1)^{m(n+k)+k}(1-m^h).
+\]
+This derivation uses only the construction and cancellation. It is the one formalized below.
+
+For example, take four singleton classes and three actions. If removing the sensor merges the classes in pairs, $h=2$. Among $2^{12}=4096$ logs the minimum is eight fully queried inputs of each answer. If all four classes merge into one block, the minimum drops to two per answer. The worst-case depth remains twelve. The identities of the fully queried inputs may depend on the tree.
+
+\section{Verification and scope}
+\paragraph{Formal statements}
+The Lean~4 development connects the reserve model to $W$. It proves the exact image of the completion map and the equivalence of the local test to the quantifiers over completions (\code{masks\_realizable}, \code{direct\_exact}). For a correct grouping, \code{grouped\_result} combines verdict correctness with the upper bound in \eqref{eq:cost}. The exact visit count follows from \code{scan\_cost\_exact}. The count assumes duplicate-free enumerations of rows and actions and grouping that permutes the rows. It concerns a fused scan schedule. The executable specification can recompute masks.
+
+For Lemma~\ref{lem:word}, \code{forbidden\_words} allows arbitrary nonempty $B$ by permuting columns within each row. For Theorem~\ref{th:hard}, \code{hard\_tight} counts full inputs of the constructed tree and their question marks. Cancellation on the original logs gives \code{hard\_signed\_formula}. The theorem \code{exact\_queries} quantifies over the two observation maps and uses the original completion predicate. It selects one tree before quantifying over the two answers. Competitors may repeat queries. Theorems \code{possible\_depth} and \code{verdict\_depth} give the full-alphabet depth bounds. The formal tree is a mathematical construction. The Python implementation is tested separately.
+
+\paragraph{Exhaustive checks}
+For each complete table we enumerated all assignments of actions to observation classes. For each partial log we then collected the truth values over all completions. Table~\ref{tab:tests} compares this reference with the fused scan. Every comparison agreed. The enumeration covers every strict ordered refinement at the six sizes shown. An independent implementation of the reference test in Lean checked the executable specification on all 5,913 cases of sizes $2\times2$, $2\times3$ and $3\times2$. We also verified the cell order and visit count and checked 4,008 boundary cases with equal partitions or one action.
+\begin{table}[htbp]
+\centering
+\caption{Three-way classifications. Each case is a log together with one ordered pair of partitions.}
+\label{tab:tests}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Size & Pairs & Cases & Certain & Ambiguous & Excluded\\
+\midrule
+$2\times2$ & 1 & 81 & 2 & 29 & 50\\
+$2\times3$ & 1 & 729 & 24 & 358 & 347\\
+$2\times4$ & 1 & 6,561 & 194 & 3,387 & 2,980\\
+$3\times2$ & 7 & 5,103 & 84 & 1,783 & 3,236\\
+$3\times3$ & 7 & 137,781 & 4,092 & 72,208 & 61,481\\
+$4\times2$ & 45 & 295,245 & 2,992 & 97,063 & 195,190\\
+\midrule
+Total & 62 & 445,500 & 7,388 & 174,828 & 263,284\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the binary restriction we propagated existence from complete tables to all supersets of their one positions. We checked \eqref{eq:sum} on 107 strict pairs with $m\ge2$ and 76 boundary pairs. The attaining tree was tested on the 107 strict pairs and one additional $6\times2$ instance with three active blocks. Over 204,304 log--pair combinations, every answer matched the subset calculation. Each pair attained the predicted counts for both answers. For Lemma~\ref{lem:word}, a separate test covered all 789 nonempty forbidden families at five small sizes and all 49,322 associated inputs. Independent replication remains open.
+
+\paragraph{Limits}
+The bound concerns exact deterministic queries with known partitions. It does not measure the cost of obtaining observations safely. An entry can be unknown even when a particular experiment would be unsafe. Dependencies between missing entries can invalidate the mask construction. The minimum number of fully queried inputs for the unrestricted ternary alphabet remains open here.
+
+\section*{Data and code availability}
+The \href{https://doi.org/10.5281/zenodo.25658670}{Zenodo archive for v7} contains the article, source files, Lean proofs, Python programs, reference outputs and an offline verification script. The same materials are available in the \href{https://github.com/kernelpanic888/observable-difference-survival/releases/tag/v7}{GitHub release}. Reference~\cite{salkutsan} identifies the earlier preprint and its verification materials.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interests}
+The author declares no competing interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies\\in the manuscript preparation process}
+OpenAI tools, including Codex, were used to develop the criterion and decision-tree constructions, draft and edit the text, translate material, search for related work, develop proofs and generate Lean and Python code. Section~5 specifies which results were checked in Lean.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{salkutsan} A. Salkutsan, When does a distinction matter for survival? Identifying an essential sensor from incomplete action logs, preprint v6, Zenodo (2026). \dref{10.5281/zenodo.25657166}.
+\bibitem{azad} M. Azad, B. Zielosko, M. Moshkov, I. Chikalov, Decision rules, trees and tests for tables with many-valued decisions -- comparative study, Procedia Comput. Sci. 22 (2013) 87--94. \dref{10.1016/j.procs.2013.09.084}.
+\bibitem{libkin} L. Libkin, Certain answers as objects and knowledge, Artif. Intell. 232 (2016) 1--19. \dref{10.1016/j.artint.2015.11.004}.
+\bibitem{nvalue} C. Bessiere, E. Hebrard, B. Hnich, Z. Kiziltan, T. Walsh, Filtering algorithms for the NValue constraint, Constraints 11 (2006) 271--293. \dref{10.1007/s10601-006-9001-9}.
+\bibitem{koza} A. Kozachinskiy, Recognizing read-once functions from depth-three formulas, Theory Comput. Syst. 64 (2020) 3--16. \dref{10.1007/s00224-019-09923-1}.
+\bibitem{tovey} C.A. Tovey, A simplified NP-complete satisfiability problem, Discrete Appl. Math. 8 (1984) 85--89. \dref{10.1016/0166-218X(84)90081-7}.
+\bibitem{rv} R.L. Rivest, J. Vuillemin, On recognizing graph properties from adjacency matrices, Theor. Comput. Sci. 3 (1976) 371--384. \dref{10.1016/0304-3975(76)90053-0}.
+\bibitem{forman} R. Forman, Morse theory and evasiveness, Combinatorica 20 (2000) 489--504. \dref{10.1007/s004930070003}.
+\bibitem{formanlecture} R. Forman, Topics in combinatorial differential topology and geometry, in: E. Miller, V. Reiner, B. Sturmfels (Eds.), Geometric Combinatorics, IAS/Park City Math. Ser. 13, American Mathematical Society, Providence, RI, 2007, pp. 133--205. \dref{10.1090/pcms/013/04}.
+\bibitem{jonsson} J. Jonsson, Optimal decision trees on simplicial complexes, Electron. J. Combin. 12 (2005) \#R3. \dref{10.37236/1900}.
+\bibitem{kss} J. Kahn, M. Saks, D. Sturtevant, A topological approach to evasiveness, Combinatorica 4 (1984) 297--306. \dref{10.1007/BF02579140}.
+\end{thebibliography}
+\end{document}

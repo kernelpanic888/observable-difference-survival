@@ -5,19 +5,19 @@ title: "Observable Difference OD-02.4: verification materials"
 authors:
   - family-names: Salkutsan
     given-names: Aleksey
-version: "6"
+version: "7"
 date-released: "2026-12-26"
 repository-code: "https://github.com/kernelpanic888/observable-difference-survival"
 license: Apache-2.0
 preferred-citation:
   type: unpublished
   status: preprint
-  title: "When does a distinction matter for survival? Identifying an essential sensor from incomplete action logs"
+  title: "When does a sensor matter for survival? A direct test and exact query bounds"
   authors:
     - family-names: Salkutsan
       given-names: Aleksey
   year: 2026
   month: 12
-  version: "6"
-  doi: "10.5281/zenodo.25657166"
-  url: "https://doi.org/10.5281/zenodo.25657166"
+  version: "7"
+  doi: "10.5281/zenodo.25658670"
+  url: "https://doi.org/10.5281/zenodo.25658670"

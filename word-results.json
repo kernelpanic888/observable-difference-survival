@@ -1,0 +1,37 @@
+{
+  "sizes": [
+    {
+      "t": 1,
+      "m": 1,
+      "families": 1,
+      "checks": 2
+    },
+    {
+      "t": 1,
+      "m": 3,
+      "families": 7,
+      "checks": 56
+    },
+    {
+      "t": 2,
+      "m": 2,
+      "families": 15,
+      "checks": 240
+    },
+    {
+      "t": 2,
+      "m": 3,
+      "families": 511,
+      "checks": 32704
+    },
+    {
+      "t": 3,
+      "m": 2,
+      "families": 255,
+      "checks": 16320
+    }
+  ],
+  "families": 789,
+  "checks": 49322,
+  "errors": 0
+}

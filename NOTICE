@@ -1,17 +1,18 @@
-Observable Difference, OD-02.4
-When does a distinction matter for survival?
+Observable Difference, OD-02.4, preprint v7
+When does a sensor matter for survival? A direct test and exact query bounds
 Copyright 2026 Aleksey Salkutsan
 
-The software in this distribution is licensed under the Apache License,
-Version 2.0. See LICENSE. The unchanged TMI/ActivationRelicTwoAxisTime.lean
+Code, including Lean proofs and Python scripts, is licensed under the Apache
+License, Version 2.0. See LICENSE. The unchanged TMI/ActivationRelicTwoAxisTime.lean
 module is from the TMI-Lean Formal Library. Its original attribution and
 license are preserved in TLFL-LICENSE.
 
-The article, documentation, explanatory text, and published results are
-licensed under the Creative Commons Attribution 4.0 International License.
+The manuscript, documentation, explanatory text and published results are
+licensed under Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 
-In en.html and index.html, the prose, labels, and result descriptions are
-covered by CC BY 4.0. The HTML structure, CSS, and JavaScript are covered
-by Apache-2.0. These grants cover original contributions and do not alter
-the rights in cited works, third-party materials, or embedded fonts.
+These terms do not alter rights in cited works or third-party materials.
+The preprint DOI is 10.5281/zenodo.25658670. Reference [1] identifies v6.
+In en.html and index.html, text and descriptions are CC BY 4.0.
+The HTML structure, CSS and JavaScript are Apache-2.0. Embedded fonts
+and third-party materials retain their own terms.
