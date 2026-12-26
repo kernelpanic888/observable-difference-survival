@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОД-02.4 · Какие различия нужны?</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:auto;padding:4vh 5vw;background:#071e1c;color:#ecf7ef;font:17px/1.5 system-ui}a,small{color:#93d6c5}h1{font:normal clamp(33px,6vw,51px)/1.07 Georgia;margin:20px 0}main,section{background:#102e2a;padding:18px;border-radius:18px;margin:16px 0}button,select{background:#193e37;color:inherit;font:inherit;border:1px solid #56877b;border-radius:8px;cursor:pointer;padding:7px 10px;margin:3px;max-width:100%}button:focus,button:hover{outline:2px solid #f3c787}strong{color:#ffd4a2}input{accent-color:#74ebc1;width:100%}label{display:block;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:7px 2px;border-bottom:1px solid #33564e}th{font-size:14px;color:#bedbd3}td{font:16px monospace}svg{width:100%;display:block}.mint{color:#87e8c2}.gold{color:#ffd4a2}footer{margin:28px 0;font-size:14px} @media(max-width:540px){.grid{grid-template-columns:1fr;gap:0}body{font-size:16px}main,section{padding:12px}th{font-size:12px}}
+td,th{text-align:center}td button{min-width:44px}button.on{background:#a2e8bc;color:#102e2a}p{max-width:65ch}#answer{min-height:5em}h2{font:normal 28px Georgia}
+</style>
+<body><a href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/#research-entry">Чертоги Разума</a>　 /　 ОД-02.4
+<a href="en.html" lang="en">English</a><h1>Какие различия нужны?</h1>
+<p>Система должна сохранять положительный запас при любой последовательности ситуаций. Сравним два режима с одинаковой ценой шага.</p>
+<p>Для доказательства необходимости признака можно сохранить ровно <strong>n + m записей</strong>. Для каждой из n ситуаций оставляем успешный ход, общий для её класса. Для каждого из m ходов оставляем одно опровержение в одном и том же укрупнённом классе. Это размер свидетельства, а не цена его поиска.</p><p><small>Алексей Салкуцан · Статья написана с помощью инструментов генеративного ИИ OpenAI, включая Codex. Подробности на первой странице.</small></p><p><a href="OD-02-4-preprint.pdf">Препринт PDF на английском</a> · <a href="PREPRINT.md">Исходник</a> · <a href="Witness.lean">Доказательство в Lean</a></p><main><h2>01　Что известно из опыта?</h2>
+<p>С признаком система отличает А от Б. После его утраты ей придётся выбирать один общий ход. Нажимай на клетки, чтобы менять журнал.</p>
+<small>+ запас не упал　 − запас упал　 ? ход не проверен</small>
+<table><thead><tr><th>Ситуация</th><th>Ход 1</th><th>Ход 2</th><th>Ход 3</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="answer" aria-live="polite"></p>
+<button onclick="preset('10001?')">Пять наблюдений</button>
+<button onclick="preset('10?01?')">Четыре наблюдения</button>
+<button onclick="preset('101011')">Общий ход</button>
+<button onclick="preset('000011')">Тупик</button></main>
+<section><h2>02　Можно ли заменить признак?</h2>
+<p>Теперь правильный ход равен чётности двух битов. Нажимай на признаки, чтобы включить их или отключить.</p>
+<div id="bits"></div><p id="result" aria-live="polite"></p>
+<small>Два минимальных набора дают гарантию. Чтобы предпочесть один из них, понадобится ещё одно условие, например ограничение памяти.</small></section>
+<p><a href="README.md">Описание комплекта</a>　<a href="Value.lean">Критерий Lean</a>　<a href="Channels.lean">Примеры Lean</a></p>
+<footer>© 2026 Aleksey Salkutsan · Текст и результаты <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Код <a href="LICENSE">Apache 2.0</a> · <a href="NOTICE">NOTICE</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+let log,mask=7
+function classify(s){
+ let yes=0,total=0,rich=0,poor=0
+ for(let k=0;k<64;k++){
+  const t=k.toString(2).padStart(6,'0')
+  if([...s].some((b,i)=>b!='?'&&b!=t[i]))continue
+  total++
+  const r=t.slice(0,3).includes('1')&&t.slice(3).includes('1')
+  const p=[0,1,2].some(i=>t[i]=='1'&&t[i+3]=='1')
+  if(r)rich++
+  if(p)poor++
+  if(r&&!p)yes++
+ }
+ return {yes,total,rich,poor}
+}
+function preset(s){
+ log=s
+ el('rows').innerHTML=['А','Б'].map((x,j)=>'<tr><th>'+x+'</th>'+[0,1,2].map(a=>{
+ const i=3*j+a
+ return '<td><button aria-label="'+x+', ход '+(a+1)+', '+s[i]+'" onclick="cycle('+i+')">'+({'1':'+','0':'−','?':'?'})[s[i]]+'</button></td>'
+ }).join('')+'</tr>').join('')
+ const {yes,total,rich,poor}=classify(s)
+ const msg=yes==total?'Различие необходимо.':yes?'Пока нельзя решить.':poor==total?'Есть общий безопасный ход.':!rich?'Даже с признаком гарантии нет.':'Потеря признака не меняет наличие гарантии.'
+ el('answer').innerHTML='<strong>'+msg+'</strong><br>Совместимых таблиц исходов — '+total+'. Из них гарантия есть с признаком в '+rich+', без него в '+poor+'. Утрата признака лишает гарантии в '+yes+' из '+total+'. Это подсчёт вариантов, не вероятность.'
+}
+function cycle(i){preset(log.slice(0,i)+({'1':'0','0':'?','?':'1'})[log[i]]+log.slice(i+1))}
+function ok(m){return !!(m&4)||(m&3)==3}
+function toggle(b){
+ mask^=b
+ const labels=['Левый бит','Правый бит','Чётность']
+ el('bits').innerHTML=labels.map((v,i)=>'<button class="'+(mask&(1<<i)?'on':'')+'" aria-pressed="'+!!(mask&(1<<i))+'" onclick="toggle('+(1<<i)+')">'+v+'</button>').join('')
+ const need=labels.filter((_,i)=>!ok(mask&~(1<<i)))
+ el('result').textContent=!ok(mask)?'Гарантии нет.':need.length?'Гарантия есть. Сейчас незаменимы следующие признаки — '+need.join(', ')+'.':'Гарантия есть. Любой один признак можно убрать. Удалять все сразу нельзя.'
+}
+preset('10001?');toggle(0)
+</script></body>

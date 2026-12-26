@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint for the results and proofs."
+type: software
+title: "Observable Difference OD-02.4: verification materials"
+authors:
+  - family-names: Salkutsan
+    given-names: Aleksey
+version: "6"
+date-released: "2026-12-26"
+repository-code: "https://github.com/kernelpanic888/observable-difference-survival"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "When does a distinction matter for survival? Identifying an essential sensor from incomplete action logs"
+  authors:
+    - family-names: Salkutsan
+      given-names: Aleksey
+  year: 2026
+  month: 12
+  version: "6"
+  doi: "10.5281/zenodo.25657166"
+  url: "https://doi.org/10.5281/zenodo.25657166"

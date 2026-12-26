@@ -1,0 +1,9 @@
+*.olean
+*.olean.*
+*.ilean
+*.pyc
+__pycache__/
+.lake/
+.venv/
+.DS_Store
+*.tmp.pdf

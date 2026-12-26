@@ -1,0 +1,10 @@
+{
+  "logs": 19683,
+  "comparisons": 7,
+  "checks": 137781,
+  "results": {
+    "ambiguous": 72208,
+    "excluded": 61481,
+    "certain": 4092
+  }
+}

@@ -1,0 +1,64 @@
+Lean (version 4.31.0-rc1, arm64-apple-darwin24.6.0, commit fd009949156901e6cf15b6d9bf1122294b8e697a, Release)
+Checking TMI/ActivationRelicTwoAxisTime
+Checking TMI/ObservableDifference
+Checking TMI/FutureQuestions
+Checking TMI/LateConcept
+Checking TMI/SelfDistinction
+Checking TMI/Continuation
+Checking Value
+Checking Channels
+Checking Witness
+Checking Counting
+Checking Formula
+Checking Three
+Checking Verdict
+Checking Audit
+'TMI.Value.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.read_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.loss_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.refine_works' does not depend on any axioms
+'TMI.Value.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.consistent' depends on axioms: [propext]
+'TMI.Value.bounds' depends on axioms: [propext]
+'TMI.Value.certificate_iff' depends on axioms: [propext]
+'TMI.Value.worksB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.detect_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.more' depends on axioms: [propext, Quot.sound]
+'TMI.Value.required_iff' depends on axioms: [propext, Quot.sound]
+'TMI.Value.required_useful' depends on axioms: [propext, Quot.sound]
+'TMI.Value.ambiguity' does not depend on any axioms
+'TMI.Value.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.parity_iff' depends on axioms: [propext, Quot.sound]
+'TMI.Value.alternatives' depends on axioms: [propext, Quot.sound]
+'TMI.Value.five_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.undecidable_from_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.persists' does not depend on any axioms
+'TMI.Value.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.distinct_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.keep_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.transport' depends on axioms: [propext, Quot.sound]
+'TMI.Value.disjoint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.const_sum' depends on axioms: [propext]
+'TMI.Value.product_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.product_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.witness_valid' does not depend on any axioms
+'TMI.Value.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.encoded_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.unique_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.tri_all' depends on axioms: [propext]
+'TMI.Value.pairs_all' depends on axioms: [propext, Quot.sound]
+'TMI.Value.triples_all' depends on axioms: [propext, Quot.sound]
+'TMI.Value.pairs_once' depends on axioms: [propext, Quot.sound]
+'TMI.Value.triples_once' depends on axioms: [propext, Quot.sound]
+'TMI.Value.first_36' depends on axioms: [propext]
+'TMI.Value.second_36' depends on axioms: [propext]
+'TMI.Value.middle_156' depends on axioms: [propext]
+'TMI.Value.seven_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.total_372' depends on axioms: [propext]
+'TMI.Value.extends_log' depends on axioms: [propext]
+'TMI.Value.possible_iff_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.possibleB_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TMI.Value.ambiguous_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
